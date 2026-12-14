@@ -1,0 +1,466 @@
+<title>Band Seluler</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: hero spektrum + konten bagian berpita, nav atas sticky; aksen = warna dipetakan ke frekuensi (rendah hangat → tinggi dingin) */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --surface-2:#eef1f7; --fg:#141a26; --muted:#59647e;
+  --line:#dde3ee; --accent:#3b6ef5; --accent-2:#8a4df0; --accent-soft:#e8eefe;
+  --low:#f0663f; --low2:#f59e4b; --mid:#3bb273; --high:#3b6ef5; --uhigh:#8a4df0;
+  --code-bg:#0e1424; --code-fg:#e8edf8;
+  --f-head:"Space Grotesk",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#080b12; --surface:#111826; --surface-2:#19212f; --fg:#e8edf6; --muted:#93a0b8;
+  --line:#242e3e; --accent:#5b86ff; --accent-2:#a06bff; --accent-soft:#16233f;
+  --low:#ff7a52; --low2:#ffb062; --mid:#4bd389; --high:#5b86ff; --uhigh:#a881ff;
+  --code-bg:#05080f; --code-fg:#e8edf8; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#080b12; --surface:#111826; --surface-2:#19212f; --fg:#e8edf6; --muted:#93a0b8;
+  --line:#242e3e; --accent:#5b86ff; --accent-2:#a06bff; --accent-soft:#16233f;
+  --low:#ff7a52; --low2:#ffb062; --mid:#4bd389; --high:#5b86ff; --uhigh:#a881ff;
+  --code-bg:#05080f; --code-fg:#e8edf8; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.65;font-size:15px}
+h1,h2,h3,h4{font-family:var(--f-head);line-height:1.15;text-wrap:balance;font-weight:600;margin:0}
+.gut{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.shell{max-width:1060px;margin:0 auto}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--surface-2);padding:.1em .4em;border-radius:5px;word-break:break-word}
+a{color:var(--accent)}
+p{margin:.65em 0}
+
+/* top nav */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--surface) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:31;background:var(--surface)}
+.topbar .shell{display:flex;align-items:center;gap:1rem;height:56px}
+.logo{font-family:var(--f-head);font-weight:700;font-size:1.02rem;display:flex;align-items:center;gap:.55rem;white-space:nowrap}
+.logo .sp{display:inline-flex;gap:2px}
+.logo .sp i{width:4px;height:16px;border-radius:2px;display:block}
+.navlinks{display:flex;gap:.1rem;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--muted);text-decoration:none;font-size:.82rem;padding:.4rem .6rem;border-radius:7px;white-space:nowrap}
+.navlinks a:hover{background:var(--surface-2);color:var(--fg)}
+.tbtn{background:var(--surface-2);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:.35rem .55rem;cursor:pointer;font-size:.8rem;white-space:nowrap}
+
+/* hero */
+.hero{position:relative;overflow:hidden;margin-top:calc(-1*env(safe-area-inset-top,0px));
+  background:radial-gradient(120% 140% at 15% 0%,var(--accent-soft),transparent 55%)}
+.hero .shell{padding:3rem 0 2.4rem}
+.eyebrow{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.8rem}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);font-weight:700;letter-spacing:-.02em}
+.hero h1 .g{background:linear-gradient(90deg,var(--low),var(--low2),var(--mid),var(--high),var(--uhigh));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.08rem;color:var(--muted);max-width:60ch;margin-top:.7rem}
+.specwrap{margin-top:2rem}
+.specwrap .cap{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-top:.5rem}
+.stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.8rem}
+.stats .s b{font-family:var(--f-head);font-size:1.7rem;display:block;line-height:1}
+.stats .s span{font-size:.8rem;color:var(--muted)}
+
+/* sections */
+main .shell{padding:2.4rem 0}
+section{margin:0 0 2.6rem;scroll-margin-top:72px}
+section>h2{font-size:1.55rem;display:flex;align-items:baseline;gap:.6rem;margin-bottom:.3rem}
+section>h2 .n{font-family:var(--f-mono);font-size:.9rem;color:var(--accent);font-weight:500}
+.lead{color:var(--muted);max-width:68ch;margin-bottom:1rem}
+h3{font-size:1.12rem;margin:1.5rem 0 .5rem}
+
+.grid{display:grid;gap:1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.2rem;min-width:0}
+.card h4{font-size:1rem;margin-bottom:.3rem;display:flex;align-items:center;gap:.5rem}
+.card p{font-size:.9rem;color:var(--muted);margin:.2rem 0 0}
+.chip{width:10px;height:10px;border-radius:3px;flex:none}
+.card .big{font-family:var(--f-head);font-size:1.3rem}
+
+.tbl-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:.8rem 0}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:520px}
+th,td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--f-head);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap;background:var(--surface-2)}
+td code{background:transparent;padding:0}
+.idn{display:inline-block;font-family:var(--f-mono);font-size:.64rem;background:var(--accent-soft);color:var(--accent);padding:.08rem .38rem;border-radius:4px;vertical-align:middle}
+.bdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:.4rem;vertical-align:middle}
+
+.callout{border-radius:12px;padding:1rem 1.15rem;margin:1rem 0;border:1px solid var(--line);background:var(--surface);font-size:.92rem}
+.callout.accent{border-left:4px solid var(--accent)}
+.callout b{font-family:var(--f-head)}
+
+pre{background:var(--code-bg);color:var(--code-fg);font-family:var(--f-mono);font-size:.84rem;line-height:1.6;
+  padding:1rem 1.1rem;border-radius:11px;overflow-x:auto;margin:.7rem 0}
+pre .c{color:#6f7f99}
+
+/* calculator */
+.calc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.3rem;margin-top:1rem}
+.calc .row{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-end}
+.calc label{display:block;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:.3rem;font-family:var(--f-head)}
+.calc select,.calc input{font-family:var(--f-mono);font-size:1rem;padding:.55rem .7rem;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface-2);color:var(--fg);min-width:0;width:100%}
+.calc .f{flex:1;min-width:140px}
+.calc .out{margin-top:1.2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.calc .out .o{background:var(--surface-2);border-radius:11px;padding:.8rem;text-align:center}
+.calc .out .o span{display:block;font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.calc .out .o b{font-family:var(--f-head);font-size:1.35rem;display:block;margin-top:.2rem}
+.calc .out .o small{font-size:.8rem;color:var(--muted)}
+
+.deflist{display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.1rem;font-size:.9rem;margin:.6rem 0}
+.deflist dt{font-family:var(--f-mono);color:var(--accent);white-space:nowrap}
+.deflist dd{margin:0;color:var(--muted)}
+ul.t{margin:.5em 0;padding-left:1.2em}ul.t li{margin:.3em 0}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+footer .shell{padding:1.6rem 0 2.4rem}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+@media (max-width:760px){.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.calc .out{grid-template-columns:1fr}}
+@media print{.topbar,.tbtn{display:none}}
+</style>
+
+<header class="topbar"><div class="shell gut">
+  <span class="logo"><span class="sp"><i style="background:var(--low)"></i><i style="background:var(--mid)"></i><i style="background:var(--high)"></i><i style="background:var(--uhigh)"></i></span>Band Seluler</span>
+  <nav class="navlinks">
+    <a href="#dasar">Dasar</a>
+    <a href="#tinggirendah">Rendah/Tinggi</a>
+    <a href="#duplex">FDD/TDD</a>
+    <a href="#generasi">Generasi</a>
+    <a href="#lte">Band LTE</a>
+    <a href="#nr">5G NR</a>
+    <a href="#indonesia">Indonesia</a>
+    <a href="#earfcn">EARFCN</a>
+    <a href="#ca">Agregasi</a>
+    <a href="#istilah">Istilah</a>
+    <a href="#cek">Cek Band HP</a>
+    <a href="#konfig">Konfigurasi</a>
+    <a href="#ssh">Akses SSH</a>
+  </nav>
+  <button class="tbtn" id="themebtn" aria-label="Ganti tema">◐</button>
+</div></header>
+
+<section class="hero"><div class="shell gut">
+  <div class="eyebrow">Panduan Umum · Radio Frequency</div>
+  <h1>Mengenal <span class="g">Band Seluler</span> dari Dasar</h1>
+  <p>Kenapa sinyal 900 MHz tembus tembok tapi 2300 MHz lebih cepet? Apa bedanya FDD dan TDD, EARFCN dan frekuensi, band 4G dan 5G? Semua pengetahuan band seluler dalam satu halaman.</p>
+
+  <div class="specwrap">
+    <svg viewBox="0 0 1000 118" width="100%" role="img" aria-label="Peta spektrum band seluler dari 700 MHz sampai 3500 MHz" style="max-width:100%;display:block">
+      <defs><linearGradient id="spg" x1="0" x2="1"><stop offset="0" stop-color="var(--low)"/><stop offset=".3" stop-color="var(--low2)"/><stop offset=".55" stop-color="var(--mid)"/><stop offset=".8" stop-color="var(--high)"/><stop offset="1" stop-color="var(--uhigh)"/></linearGradient></defs>
+      <rect x="0" y="54" width="1000" height="20" rx="10" fill="url(#spg)" opacity="0.28"/>
+      <!-- band ticks: map ~700..3600 MHz across 0..1000 -->
+      <g font-family="var(--f-mono)" font-size="12" fill="var(--fg)" text-anchor="middle">
+        <g><rect x="12" y="50" width="30" height="28" rx="6" fill="var(--low)"/><text x="27" y="42" fill="var(--muted)">700</text><text x="27" y="98">B28</text></g>
+        <g><rect x="78" y="50" width="30" height="28" rx="6" fill="var(--low)"/><text x="93" y="42" fill="var(--muted)">850</text><text x="93" y="98">B5</text></g>
+        <g><rect x="120" y="50" width="30" height="28" rx="6" fill="var(--low2)"/><text x="135" y="42" fill="var(--muted)">900</text><text x="135" y="98">B8</text></g>
+        <g><rect x="360" y="50" width="34" height="28" rx="6" fill="var(--mid)"/><text x="377" y="42" fill="var(--muted)">1800</text><text x="377" y="98">B3</text></g>
+        <g><rect x="470" y="50" width="34" height="28" rx="6" fill="var(--high)"/><text x="487" y="42" fill="var(--muted)">2100</text><text x="487" y="98">B1</text></g>
+        <g><rect x="560" y="50" width="34" height="28" rx="6" fill="var(--high)"/><text x="577" y="42" fill="var(--muted)">2300</text><text x="577" y="98">B40</text></g>
+        <g><rect x="930" y="50" width="40" height="28" rx="6" fill="var(--uhigh)"/><text x="950" y="42" fill="var(--muted)">3500</text><text x="950" y="98">n78</text></g>
+      </g>
+      <text x="4" y="16" font-family="var(--f-head)" font-size="12" fill="var(--low)">◀ Jangkauan jauh · tembus tembok</text>
+      <text x="996" y="16" font-family="var(--f-head)" font-size="12" fill="var(--uhigh)" text-anchor="end">Kapasitas tinggi · jarak pendek ▶</text>
+    </svg>
+  </div>
+
+  <div class="stats">
+    <div class="s"><b>6</b><span>band LTE utama di Indonesia</span></div>
+    <div class="s"><b>2</b><span>mode duplex (FDD &amp; TDD)</span></div>
+    <div class="s"><b>700–3500</b><span>MHz rentang pakai</span></div>
+  </div>
+</div></section>
+
+<main><div class="shell gut">
+
+<section id="dasar">
+  <h2><span class="n">01</span> Dasar: Spektrum &amp; Band</h2>
+  <p class="lead">Jaringan seluler kerja dengan mancarin gelombang radio di potongan frekuensi tertentu. Potongan itu disebut <b>band</b>.</p>
+  <p>Spektrum radio itu terbatas dan diatur negara (di Indonesia: Kominfo/Komdigi). Tiap operator "nyewa" potongan frekuensi lewat lelang. Satu band punya nomor (mis. <b>Band 3</b>), rentang frekuensi (1800 MHz), dan arah: <b>downlink</b> (menara → HP) dan <b>uplink</b> (HP → menara).</p>
+  <div class="deflist">
+    <dt>Frekuensi</dt><dd>Berapa kali gelombang berosilasi per detik (Hz). 1800 MHz = 1,8 miliar/detik.</dd>
+    <dt>Bandwidth</dt><dd>Lebar potongan frekuensi (mis. 20 MHz). Makin lebar = makin banyak data = makin cepat.</dd>
+    <dt>Band</dt><dd>Blok frekuensi standar yang dipakai jaringan, punya nomor 3GPP.</dd>
+    <dt>Downlink/Uplink</dt><dd>Arah data: turun ke HP / naik dari HP.</dd>
+  </div>
+</section>
+
+<section id="tinggirendah">
+  <h2><span class="n">02</span> Band Rendah vs Tinggi</h2>
+  <p class="lead">Ini trade-off paling penting: makin rendah frekuensi, makin jauh &amp; makin tembus tembok — tapi makin kecil kapasitasnya.</p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="chip" style="background:var(--low)"></span>Low-band</h4>
+      <div class="big" style="color:var(--low)">&lt; 1 GHz</div>
+      <p>700 / 850 / 900 MHz. Jangkauan paling jauh, tembus gedung paling bagus. Cocok pedesaan, indoor dalam, cakupan luas. Kapasitas kecil.</p></div>
+    <div class="card"><h4><span class="chip" style="background:var(--mid)"></span>Mid-band</h4>
+      <div class="big" style="color:var(--mid)">1 – 2,6 GHz</div>
+      <p>1800 / 2100 / 2300 MHz. Keseimbangan jangkauan &amp; kapasitas. Tulang punggung 4G kota. Band paling sibuk.</p></div>
+    <div class="card"><h4><span class="chip" style="background:var(--uhigh)"></span>High-band</h4>
+      <div class="big" style="color:var(--uhigh)">3,5 GHz &amp; mmWave</div>
+      <p>3500 MHz (C-band) sampai 26/28 GHz (mmWave). Kapasitas raksasa, super cepat, tapi jarak pendek &amp; gampang kehalang. Inti kecepatan 5G.</p></div>
+  </div>
+  <div class="callout accent"><b>Analogi:</b> frekuensi rendah = suara bass yang nembus dinding dari rumah tetangga; frekuensi tinggi = suara treble yang jernih tapi gampang teredam. Makanya operator pakai low-band buat cakupan, high-band buat kecepatan.</div>
+</section>
+
+<section id="duplex">
+  <h2><span class="n">03</span> FDD vs TDD</h2>
+  <p class="lead">Dua cara memisah arah kirim (uplink) dan terima (downlink).</p>
+  <div class="grid g2">
+    <div class="card"><h4>FDD — Frequency Division Duplex</h4>
+      <p>Uplink &amp; downlink pakai <b>frekuensi berbeda</b> yang berpasangan, jalan barengan terus. Contoh Band 3: downlink 1805–1880, uplink 1710–1785. Cocok buat trafik simetris, latency stabil. Mayoritas band di Indonesia FDD.</p></div>
+    <div class="card"><h4>TDD — Time Division Duplex</h4>
+      <p>Uplink &amp; downlink <b>berbagi satu pita frekuensi</b>, gantian berdasarkan waktu (slot). Bisa atur rasio download:upload (biasanya download lebih besar). Contoh Band 40 (2300) &amp; n78 (3500). Butuh sinkronisasi waktu antar menara.</p></div>
+  </div>
+</section>
+
+<section id="generasi">
+  <h2><span class="n">04</span> Generasi Jaringan</h2>
+  <p class="lead">Tiap generasi pakai teknologi radio beda, tapi sering berbagi band yang sama lewat refarming.</p>
+  <div class="tbl-scroll"><table>
+    <tr><th>Generasi</th><th>Teknologi</th><th>Kanal frekuensi</th><th>Status di Indonesia</th></tr>
+    <tr><td><b>2G</b></td><td>GSM</td><td>ARFCN</td><td>Dimatikan bertahap (refarm ke 4G)</td></tr>
+    <tr><td><b>3G</b></td><td>UMTS/HSPA</td><td>UARFCN</td><td>Sudah dimatikan (sunset)</td></tr>
+    <tr><td><b>4G</b></td><td>LTE / LTE-A</td><td>EARFCN</td><td>Dominan sekarang</td></tr>
+    <tr><td><b>5G</b></td><td>NR (NSA &amp; SA)</td><td>NR-ARFCN</td><td>Berkembang (n40, n1, n3, n78)</td></tr>
+  </table></div>
+  <p style="color:var(--muted);font-size:.86rem">"Refarming" = memindahkan band lama (mis. 3G di 2100) buat dipakai teknologi baru (4G/5G). Makanya satu band bisa dipakai beberapa generasi di waktu berbeda.</p>
+</section>
+
+<section id="lte">
+  <h2><span class="n">05</span> Band LTE (4G)</h2>
+  <p class="lead">Band LTE dunia ada 70+. Ini yang paling relevan, dengan tanda <span class="idn">ID</span> untuk yang dipakai di Indonesia.</p>
+  <div class="tbl-scroll"><table>
+    <tr><th>Band</th><th>Nama</th><th>Downlink (MHz)</th><th>Uplink (MHz)</th><th>Duplex</th><th>EARFCN DL</th></tr>
+    <tr><td><b>B1</b> <span class="idn">ID</span></td><td>2100</td><td>2110–2170</td><td>1920–1980</td><td>FDD</td><td>0–599</td></tr>
+    <tr><td><b>B3</b> <span class="idn">ID</span></td><td>1800</td><td>1805–1880</td><td>1710–1785</td><td>FDD</td><td>1200–1949</td></tr>
+    <tr><td><b>B5</b> <span class="idn">ID</span></td><td>850</td><td>869–894</td><td>824–849</td><td>FDD</td><td>2400–2649</td></tr>
+    <tr><td><b>B7</b></td><td>2600</td><td>2620–2690</td><td>2500–2570</td><td>FDD</td><td>2750–3449</td></tr>
+    <tr><td><b>B8</b> <span class="idn">ID</span></td><td>900</td><td>925–960</td><td>880–915</td><td>FDD</td><td>3450–3799</td></tr>
+    <tr><td><b>B20</b></td><td>800</td><td>791–821</td><td>832–862</td><td>FDD</td><td>6150–6449</td></tr>
+    <tr><td><b>B28</b> <span class="idn">ID</span></td><td>700</td><td>758–803</td><td>703–748</td><td>FDD</td><td>9210–9659</td></tr>
+    <tr><td><b>B38</b></td><td>2600</td><td colspan="2" style="text-align:center">2570–2620 (TDD)</td><td>TDD</td><td>37750–38249</td></tr>
+    <tr><td><b>B40</b> <span class="idn">ID</span></td><td>2300</td><td colspan="2" style="text-align:center">2300–2400 (TDD)</td><td>TDD</td><td>38650–39649</td></tr>
+    <tr><td><b>B41</b></td><td>2500</td><td colspan="2" style="text-align:center">2496–2690 (TDD)</td><td>TDD</td><td>39650–41589</td></tr>
+  </table></div>
+</section>
+
+<section id="nr">
+  <h2><span class="n">06</span> Band 5G NR</h2>
+  <p class="lead">5G pakai penomoran <code>n</code> (mis. n78) dan dibagi dua rentang: FR1 (sub-6 GHz) dan FR2 (mmWave).</p>
+  <div class="grid g2">
+    <div class="card"><h4><span class="chip" style="background:var(--high)"></span>FR1 — Sub-6 GHz</h4>
+      <p>410 MHz – 7,125 GHz. Band inti 5G di Indonesia: <code>n1</code> (2100), <code>n3</code> (1800), <code>n40</code> (2300), <code>n28</code> (700), <code>n78</code> (3500 C-band). Keseimbangan jangkauan &amp; kecepatan.</p></div>
+    <div class="card"><h4><span class="chip" style="background:var(--uhigh)"></span>FR2 — mmWave</h4>
+      <p>24 – 71 GHz (mis. <code>n257</code> 28 GHz, <code>n258</code> 26 GHz). Kecepatan ekstrem (gigabit), tapi jarak sangat pendek &amp; mudah kehalang. Belum luas di Indonesia.</p></div>
+  </div>
+  <div class="callout accent"><b>Banyak band 5G = band 4G yang di-refarm.</b> n3/n1/n40 frekuensinya sama persis dengan Band 3/1/40 LTE — bedanya teknologi radio NR. <code>n78</code> (3,5 GHz) adalah band "baru" andalan kecepatan 5G.</div>
+</section>
+
+<section id="indonesia">
+  <h2><span class="n">07</span> Alokasi Operator Indonesia</h2>
+  <p class="lead">Band apa dipegang operator mana (gambaran umum — bisa beda per daerah &amp; berubah tiap lelang).</p>
+  <div class="tbl-scroll"><table>
+    <tr><th>Operator</th><th>MCC-MNC</th><th>Band LTE</th><th>Karakter</th></tr>
+    <tr><td><b>Telkomsel</b></td><td>510-10</td><td>900 · 1800 · 2100 · 2300 TDD</td><td>Paling lengkap, cakupan + kapasitas</td></tr>
+    <tr><td><b>Indosat (IOH)</b></td><td>510-01 / 21</td><td>900 · 1800 · 2100</td><td>Fokus mid-band</td></tr>
+    <tr><td><b>XL Axiata</b></td><td>510-11</td><td>900 · 1800 · 2100</td><td>Mid-band, Axis di bawahnya</td></tr>
+    <tr><td><b>Tri (3)</b></td><td>510-89</td><td>1800 · 2100</td><td>Satu grup dengan Indosat/IOH</td></tr>
+    <tr><td><b>Smartfren</b></td><td>510-09 / 28</td><td>850 · 2300 TDD</td><td>850 cakupan, 2300 kapasitas</td></tr>
+  </table></div>
+  <div class="callout"><b>MCC 510</b> = kode Indonesia (Mobile Country Code). <b>MNC</b> membedakan operator. Catatan: Indosat &amp; Tri sudah merger (Indosat Ooredoo Hutchison), tapi MNC-nya masih terpisah.</div>
+</section>
+
+<section id="earfcn">
+  <h2><span class="n">08</span> EARFCN &amp; Konversi Frekuensi</h2>
+  <p class="lead"><b>EARFCN</b> (E-UTRA Absolute Radio Frequency Channel Number) = nomor kanal yang dipakai LTE untuk menunjuk frekuensi persis, biar ringkas.</p>
+  <p>Rumus frekuensi downlink:</p>
+  <pre>F_downlink (MHz) = F_low + 0,1 × (EARFCN − N_offset)</pre>
+
+  <div class="calc">
+    <div class="row">
+      <div class="f"><label for="band">Band</label>
+        <select id="band">
+          <option value="2110,0,190">B1 · 2100</option>
+          <option value="1805,1200,95" selected>B3 · 1800</option>
+          <option value="869,2400,45">B5 · 850</option>
+          <option value="925,3450,45">B8 · 900</option>
+          <option value="758,9210,55">B28 · 700</option>
+          <option value="2300,38650,0">B40 · 2300 (TDD)</option>
+        </select></div>
+      <div class="f"><label for="earfcn">EARFCN</label>
+        <input id="earfcn" type="number" value="1850" inputmode="numeric"></div>
+    </div>
+    <div class="out">
+      <div class="o"><span>Downlink</span><b id="odl">—</b><small>MHz</small></div>
+      <div class="o"><span>Uplink</span><b id="oul">—</b><small>MHz</small></div>
+      <div class="o"><span>Band</span><b id="oband">—</b><small id="odup">—</small></div>
+    </div>
+  </div>
+  <p style="color:var(--muted);font-size:.84rem;margin-top:.8rem">Untuk TDD (Band 40) uplink = downlink (satu pita). Untuk FDD, uplink = downlink − jarak duplex band tsb.</p>
+
+  <h3>Keluarga penomoran kanal</h3>
+  <div class="deflist">
+    <dt>ARFCN</dt><dd>2G / GSM</dd>
+    <dt>UARFCN</dt><dd>3G / UMTS</dd>
+    <dt>EARFCN</dt><dd>4G / LTE</dd>
+    <dt>NR-ARFCN</dt><dd>5G / NR (rumus beda: basis "global frequency raster")</dd>
+  </div>
+</section>
+
+<section id="ca">
+  <h2><span class="n">09</span> Carrier Aggregation &amp; Bandwidth</h2>
+  <p class="lead">Cara jaringan nambah kecepatan: gabungin beberapa potongan frekuensi sekaligus.</p>
+  <p><b>Bandwidth</b> satu kanal LTE: 1,4 / 3 / 5 / 10 / 15 / 20 MHz. Makin lebar makin kencang. <b>Carrier Aggregation (CA)</b> menggabung beberapa kanal (disebut <em>component carrier</em>) — bahkan lintas band — jadi satu "pipa" lebih besar. Contoh: 20 MHz di Band 3 + 20 MHz di Band 1 = efektif 40 MHz.</p>
+  <div class="callout accent"><b>Kenapa gabung lintas band?</b> Operator jarang punya satu blok lebar di satu band. Dengan CA, potongan-potongan kecil di beberapa band digabung — itu sebabnya HP modern sering nempel di 2–4 band sekaligus (4G+ / LTE-A).</div>
+</section>
+
+<section id="istilah">
+  <h2><span class="n">10</span> Istilah Penting</h2>
+  <div class="grid g2">
+    <div class="card"><h4>Identitas jaringan</h4>
+      <div class="deflist" style="margin:0">
+        <dt>MCC</dt><dd>Kode negara (510 = Indonesia)</dd>
+        <dt>MNC</dt><dd>Kode operator (10 = Telkomsel)</dd>
+        <dt>PLMN</dt><dd>MCC + MNC = identitas operator</dd>
+        <dt>TAC</dt><dd>Tracking Area Code (wilayah lokasi)</dd>
+        <dt>PCI</dt><dd>Physical Cell ID (0–503), identitas sel di udara</dd>
+        <dt>Cell ID</dt><dd>ID unik sel/menara</dd>
+      </div></div>
+    <div class="card"><h4>Kualitas sinyal</h4>
+      <div class="deflist" style="margin:0">
+        <dt>RSRP</dt><dd>Kuat sinyal terima (dBm). −80 bagus, −110 lemah</dd>
+        <dt>RSRQ</dt><dd>Kualitas sinyal (dB), perbandingan sinyal vs interferensi</dd>
+        <dt>SINR</dt><dd>Rasio sinyal terhadap noise+interferensi. Makin tinggi makin bersih</dd>
+        <dt>RSSI</dt><dd>Total daya terima (sinyal + noise)</dd>
+      </div></div>
+  </div>
+</section>
+
+<section id="cek">
+  <h2><span class="n">11</span> Cara Cek Band di HP</h2>
+  <p class="lead">Pengin tahu HP-mu nempel di band apa? Beberapa cara:</p>
+  <ul class="t">
+    <li><b>Aplikasi</b> — "Network Cell Info Lite", "Cellmapper", "NetMonster" (Android). Nampilin band, EARFCN, PCI, RSRP langsung.</li>
+    <li><b>Field test mode</b> — kode dial rahasia (beda per merek). iPhone: <code>*3001#12345#*</code>. Banyak Android: menu Testing via <code>*#*#4636#*#*</code>.</li>
+    <li><b>Mode jaringan</b> — di Setelan → Jaringan Seluler, bisa dibatasi ke 4G/5G saja (tidak nunjukin band detail, tapi ngaruh ke pilihan band).</li>
+  </ul>
+  <div class="callout"><b>Kenapa band HP bisa pindah-pindah?</b> HP selalu cari sel terbaik (RSRP/kualitas). Saat kamu gerak, atau sel penuh, HP pindah band/menara (handover). Operator juga bisa "arahkan" HP ke band tertentu lewat prioritas sel.</div>
+</section>
+
+<section id="konfig">
+  <h2><span class="n">12</span> Pengertian Konfigurasi Sel</h2>
+  <p class="lead"><b>Konfigurasi sel</b> adalah kumpulan pengaturan (parameter) yang menentukan bagaimana sebuah sel/menara memancarkan sinyal dan berperilaku. Analoginya seperti "KTP + aturan main" sebuah sel: siapa dia, di frekuensi mana, sekuat apa, dan bagaimana dia melayani HP.</p>
+  <p>Secara umum parameter konfigurasi dikelompokkan jadi tiga:</p>
+  <div class="grid g3">
+    <div class="card"><h4><span class="chip" style="background:var(--low)"></span>Identitas</h4>
+      <p>Menyatakan sel ini "siapa" dan milik operator mana — supaya HP tahu boleh nempel atau tidak.</p></div>
+    <div class="card"><h4><span class="chip" style="background:var(--mid)"></span>RF &amp; Daya</h4>
+      <p>Mengatur di frekuensi mana sel bekerja dan seberapa kuat — menentukan jangkauan &amp; kualitas sinyal.</p></div>
+    <div class="card"><h4><span class="chip" style="background:var(--high)"></span>Perilaku</h4>
+      <p>Mengatur cara sel melayani HP: ambang nempel, interval update, dan prioritas pindah sel.</p></div>
+  </div>
+
+  <h3>Parameter konfigurasi yang umum</h3>
+  <div class="tbl-scroll"><table>
+    <tr><th>Kelompok</th><th>Parameter</th><th>Arti</th></tr>
+    <tr><td rowspan="4">Identitas</td><td><code>MCC / MNC</code></td><td>Kode negara &amp; operator (PLMN). 510-10 = Telkomsel Indonesia</td></tr>
+    <tr><td><code>TAC</code></td><td>Tracking Area Code — kode wilayah lokasi sel</td></tr>
+    <tr><td><code>PCI</code></td><td>Physical Cell ID (0–503), identitas sel di udara; tetangga harus beda</td></tr>
+    <tr><td><code>Cell ID</code></td><td>Nomor unik sel</td></tr>
+    <tr><td rowspan="5">RF &amp; Daya</td><td><code>Band</code></td><td>Band yang dipakai (mis. Band 3 / 1800 MHz)</td></tr>
+    <tr><td><code>EARFCN</code></td><td>Nomor kanal frekuensi persis di dalam band</td></tr>
+    <tr><td><code>Bandwidth</code></td><td>Lebar kanal (5/10/15/20 MHz) — makin lebar makin cepat</td></tr>
+    <tr><td><code>Tx Power</code></td><td>Daya pancar sel — menentukan jangkauan downlink</td></tr>
+    <tr><td><code>Ref Signal Power</code></td><td>Kuat sinyal acuan broadcast yang "mengundang" HP</td></tr>
+    <tr><td rowspan="3">Perilaku</td><td><code>qRxLevMin</code></td><td>Ambang minimum sinyal agar HP boleh nempel ke sel</td></tr>
+    <tr><td><code>Cell Reselection Priority</code></td><td>Prioritas sel ini dibanding sel/band lain saat HP memilih</td></tr>
+    <tr><td><code>TAC Update Period</code></td><td>Interval HP melapor ulang posisi ke jaringan</td></tr>
+  </table></div>
+  <div class="callout accent"><b>Intinya:</b> identitas membuat HP mengenali &amp; mempercayai sel; RF/daya menentukan seberapa luas &amp; kuat sinyalnya; perilaku menentukan kapan HP memilih dan bertahan di sel itu. Tiga kelompok ini ada di setiap sel operator — konsepnya sama baik di menara BTS komersial maupun di perangkat uji.</div>
+</section>
+
+<section id="ssh">
+  <h2><span class="n">13</span> Akses SSH ke Perangkat</h2>
+  <p class="lead">Perangkat jaringan (board/BTS/BBU) umumnya dikelola lewat <b>SSH</b> — remote shell terenkripsi. Masalah paling umum: perangkat pakai algoritma lama <code>ssh-rsa</code> yang dinonaktifkan default di OpenSSH ≥ 8.8, sehingga muncul <em>"no matching host key type"</em> atau <em>"Permission denied (publickey)"</em>.</p>
+  <p style="color:var(--muted);font-size:.86rem">Ganti <code>192.168.24.21</code> dengan IP perangkat yang dituju.</p>
+
+  <h3>1 · Solusi cepat — terima host key ssh-rsa</h3>
+  <pre>ssh -o HostKeyAlgorithms=+ssh-rsa root@192.168.24.21</pre>
+  <p>Mengizinkan client menerima host key <code>ssh-rsa</code> untuk koneksi itu saja.</p>
+
+  <h3>2 · Jika masih error — tambah algoritma autentikasi RSA</h3>
+  <pre>ssh -o HostKeyAlgorithms=+ssh-rsa \
+    -o PubkeyAcceptedAlgorithms=+ssh-rsa \
+    root@192.168.24.21</pre>
+  <p>Satu opsi untuk host key, satu untuk algoritma kunci publik (autentikasi). Pakai keduanya bila login memakai RSA key.</p>
+
+  <h3>3 · Permanen — simpan di <code>~/.ssh/config</code></h3>
+  <p>Agar tidak mengetik opsi tiap kali (Windows: <code>C:\Users\&lt;user&gt;\.ssh\config</code>):</p>
+  <pre><span class="c"># Semua perangkat di subnet</span>
+Host bbu-*
+    User root
+    HostKeyAlgorithms +ssh-rsa
+    PubkeyAcceptedAlgorithms +ssh-rsa
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+
+Host bbu-21
+    HostName 192.168.24.21</pre>
+  <p>Setelah itu cukup <code>ssh bbu-21</code>. Opsi <code>StrictHostKeyChecking no</code> + <code>UserKnownHostsFile /dev/null</code> menghilangkan pertanyaan fingerprint tiap IP berganti — praktis untuk banyak unit, tapi mematikan proteksi MITM; pakai hanya di jaringan lokal tertutup.</p>
+
+  <h3>4 · Login pakai RSA key (tanpa password)</h3>
+  <pre><span class="c"># generate key (sekali saja)</span>
+ssh-keygen -t rsa -b 2048 -f ~/.ssh/bbu_rsa
+
+<span class="c"># copy public key ke perangkat</span>
+ssh-copy-id -i ~/.ssh/bbu_rsa.pub root@192.168.24.21
+
+<span class="c"># login</span>
+ssh -i ~/.ssh/bbu_rsa root@192.168.24.21</pre>
+  <p>Permission file key harus ketat (<code>chmod 600 ~/.ssh/bbu_rsa</code> di Linux/WSL); kalau terlalu longgar SSH menolak memakainya. Bila <code>ssh-copy-id</code> tak ada (Windows), tempel isi <code>bbu_rsa.pub</code> ke <code>~/.ssh/authorized_keys</code> di perangkat.</p>
+
+  <h3>5 · Perintah lain yang sering dipakai</h3>
+  <div class="tbl-scroll"><table>
+    <tr><th>Tujuan</th><th>Perintah</th></tr>
+    <tr><td>Salin file <b>ke</b> perangkat</td><td><code>scp -O -o HostKeyAlgorithms=+ssh-rsa file.txt root@192.168.24.21:/path/</code></td></tr>
+    <tr><td>Tarik file <b>dari</b> perangkat</td><td><code>scp -O -o HostKeyAlgorithms=+ssh-rsa root@192.168.24.21:/path/file.txt .</code></td></tr>
+    <tr><td>Debug saat gagal login</td><td><code>ssh -vvv -o HostKeyAlgorithms=+ssh-rsa root@192.168.24.21</code></td></tr>
+    <tr><td>Hapus host key lama yang bentrok</td><td><code>ssh-keygen -R 192.168.24.21</code></td></tr>
+  </table></div>
+  <div class="callout accent"><b>"REMOTE HOST IDENTIFICATION HAS CHANGED"</b> → host key perangkat berubah (habis reset/flash). Hapus entry lama: <code>ssh-keygen -R &lt;ip&gt;</code>, lalu konek lagi.</div>
+</section>
+
+</div></main>
+
+<footer><div class="shell gut">
+  Panduan umum band seluler · frekuensi, duplex, generasi, EARFCN, dan istilah RF. Alokasi spektrum bersifat umum dan dapat berubah mengikuti kebijakan &amp; lelang spektrum.
+</div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, tb=document.getElementById('themebtn');
+  function cur(){var t=root.getAttribute('data-theme');return t?t:(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');}
+  try{var s=localStorage.getItem('band-theme');if(s)root.setAttribute('data-theme',s);}catch(e){}
+  tb.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('band-theme',n);}catch(e){}});
+
+  var bandSel=document.getElementById('band'), eIn=document.getElementById('earfcn');
+  var odl=document.getElementById('odl'), oul=document.getElementById('oul'), ob=document.getElementById('oband'), od=document.getElementById('odup');
+  var names={ '1805':'B3','2110':'B1','869':'B5','925':'B8','758':'B28','2300':'B40' };
+  function calc(){
+    var p=bandSel.value.split(',').map(Number); var flow=p[0], noff=p[1], dup=p[2];
+    var e=parseFloat(eIn.value);
+    if(isNaN(e)){odl.textContent=oul.textContent='—';return;}
+    var dl=flow+0.1*(e-noff);
+    var tdd=(dup===0);
+    var ul=tdd?dl:(dl-dup);
+    function f(x){return (Math.round(x*10)/10).toLocaleString('id-ID');}
+    odl.textContent=f(dl); oul.textContent=f(ul);
+    ob.textContent=names[String(flow)]||'—'; od.textContent=tdd?'TDD':'FDD';
+  }
+  bandSel.addEventListener('change',calc); eIn.addEventListener('input',calc); calc();
+
+  var links=[].slice.call(document.querySelectorAll('.navlinks a'));
+  var map={}; links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.style.color='';a.style.background='';});var a=map[e.target.id];if(a){a.style.color='var(--fg)';a.style.background='var(--surface-2)';}}});},{rootMargin:'-15% 0px -75% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(s){obs.observe(s);});
+})();
+</script>
